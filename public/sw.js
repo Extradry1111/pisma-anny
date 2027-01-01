@@ -1,5 +1,5 @@
 /* Работа без интернета и напоминания. После правок поднять номер V. */
-const V = "anna-1";
+const V = "anna-2";
 const SHELL = ["/", "/style.css", "/app.js", "/content.js", "/icons.js", "/manifest.webmanifest", "/icon-192.png", "/a/1.json",
   "/f/andika-cyrillic-400-normal.woff2", "/f/andika-cyrillic-700-normal.woff2", "/f/andika-latin-400-normal.woff2", "/f/andika-latin-700-normal.woff2"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));

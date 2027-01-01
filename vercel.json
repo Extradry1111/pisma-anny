@@ -6,7 +6,7 @@
   "regions": ["fra1"],
   "schedules": {
     "remind": {
-      "schedule": "*/15 * * * *",
+      "schedule": "0,30 6-21 * * *",
       "timezone": "Europe/Dublin",
       "path": "/api/remind",
       "requestMethod": "GET"
