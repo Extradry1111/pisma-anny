@@ -1,0 +1,219 @@
+# У врача | stethoscope
+W doctor | врач | woman-health-worker | I need a [doctor]. | Мне нужен врач.
+W hospital | больница | hospital | The [hospital] is not far. | Больница недалеко.
+W medicine | лекарство | pill | Take this [medicine]. | Примите это лекарство.
+W hand | рука, кисть | raised-hand | Give me your [hand]. | Дайте мне руку.
+W leg | нога | leg | My [leg] hurts. | У меня болит нога.
+P I don't feel well. | Я плохо себя чувствую. | Sit down, please. | Присядьте, пожалуйста. | I like blue. | Good morning.
+T Если болит, говорим hurts: My head hurts, у меня болит голова.
+G My leg ___. | hurts | hurt is | am hurt | У меня болит нога.
+G She ___ a doctor. | needs | need | needing | Ей нужен врач.
+X hand | рука | head | голова
+S В больнице | home | anna nurse hospital
+> N | It rains. Anna falls in the street. | Идёт дождь. Анна падает на улице.
+> A | My leg hurts! | У меня болит нога!
+> M | Give me your hand. We need a doctor. | Дайте руку. Нам нужен врач.
+> N | They are in the hospital. The nurse is young. | Они в больнице. Медсестра молодая.
+> D | Hello, I am Mary. I have my grandmother's name. | Здравствуйте, я Мэри. У меня бабушкино имя.
+> D | My grandmother is Mary Kelly. | Моя бабушка Мэри Келли.
+Q What hurts? | Что болит? | Anna's leg | Anna's hand | Michael's head
+Q Who is the nurse's grandmother? | Кто бабушка медсестры? | Mary Kelly | Rose | Anna
+C Вот это удача! Медсестра пишет на листке номер телефона.
+
+# Телефон | telephone
+W phone | телефон | mobile-phone | My [phone] is new. | Мой телефон новый.
+W call | звонить | telephone-receiver | [Call] me tomorrow. | Позвоните мне завтра.
+W number | номер, число | input-numbers | This is my [number]. | Это мой номер.
+W speak | говорить | speaking-head | I [speak] a little English. | Я немного говорю по-английски.
+W slowly | медленно | turtle | Please speak [slowly]. | Говорите медленно, пожалуйста.
+P Can you speak slowly, please? | Можете говорить медленнее? | Yes, of course. | Да, конечно. | Yes, I'm cold. | It's five euros.
+T Can это «могу, можете». Просим вежливо: Can you help me? Можете мне помочь?
+G ___ you speak slowly? | Can | Is | Am | Можете говорить медленно?
+G I can ___ you. | call | calls | calling | Я могу вам позвонить.
+X call | звонить | cold | холодный
+S Звонок | home | anna telephone-receiver mary
+> N | Anna calls the number. | Анна звонит по номеру.
+> Y | Hello? Who is this? | Алло? Кто это?
+> A | My name is Anna. I have a letter for you. | Меня зовут Анна. У меня письмо для вас.
+> A | It is from Tom. | Оно от Тома.
+> Y | Tom? I don't want to hear his name! | От Тома? Не хочу слышать это имя!
+> N | The phone is silent. | В телефоне тишина.
+Q Who does Anna call? | Кому звонит Анна? | Mary | Rose | A doctor
+Q Does Mary want to hear about Tom? | Хочет ли Мэри слышать о Томе? | No, she doesn't | Yes, she does | She wants tea
+C Мэри бросила трубку. Что такого сделал Том?
+
+# В кафе | hot-beverage
+W coffee | кофе | hot-beverage | A [coffee] with milk, please. | Кофе с молоком, пожалуйста.
+W cake | торт, пирожное | shortcake | This [cake] is very good. | Этот торт очень вкусный.
+W soup | суп | pot-of-food | The [soup] is hot. | Суп горячий.
+W water | вода | droplet | Can I have some [water]? | Можно мне воды?
+W hungry | голодный | fork-and-knife-with-plate | I am [hungry]. | Я голодная.
+P Can I have a coffee, please? | Можно мне кофе, пожалуйста? | Here you are. | Вот, пожалуйста. | I'm a cake. | It's raining.
+T В кафе начинайте с Can I have: Can I have some water, please? Звучит вежливо и просто.
+G Can I ___ a tea, please? | have | has | am | Можно мне чай, пожалуйста?
+G I ___ hungry. | am | have | do | Я голодная.
+X soup | суп | soap | мыло
+S Кофе на двоих | street | anna hot-beverage shortcake michael
+> M | Anna, are you hungry? I know a good café. | Анна, вы голодны? Я знаю хорошее кафе.
+> A | Can I have a coffee and a cake, please? | Можно мне кофе и пирожное?
+> N | Michael looks at Anna. He takes her hand. | Майкл смотрит на Анну. Он берёт её за руку.
+> M | I want to tell you something. Rose is my sister. | Я хочу вам кое-что сказать. Роза моя сестра.
+> A | Rose from the shop? | Роза из магазина?
+> M | Yes. And she has a red umbrella. | Да. И у неё красный зонт.
+Q What does Anna want? | Чего хочет Анна? | Coffee and cake | Soup | Bread and milk
+Q Who is Rose? | Кто такая Роза? | Michael's sister | Tom's wife | A nurse
+C Значит, ночью под окном стояла Роза. Что ей нужно в доме Анны?
+
+# Чувства | performing-arts
+W happy | счастливый, радостный | smiling-face-with-smiling-eyes | I am [happy] to see you. | Я рада вас видеть.
+W sad | грустный | pensive-face | Why are you [sad]? | Почему вы грустите?
+W angry | злой, сердитый | angry-face | He is [angry] today. | Он сегодня сердитый.
+W tired | уставший | yawning-face | I am very [tired]. | Я очень устала.
+W afraid | испуганный | fearful-face | Don't be [afraid]. | Не бойтесь.
+P Don't worry. | Не волнуйтесь. | Thank you, I feel better. | Спасибо, мне лучше. | It costs two euros. | I am a window.
+T Чувства говорим через am, is, are: I am tired, я устала. She is happy, она счастлива.
+G They ___ happy. | are | is | am | Они счастливы.
+G Why ___ she sad? | is | are | do | Почему она грустная?
+X angry | злой | hungry | голодный
+S Он не пришёл | home | mary anna envelope
+> N | Anna goes to Mary. Mary is old. She is sad. | Анна едет к Мэри. Мэри старая. Она грустная.
+> Y | We had a plan. I was at the sea on Sunday. | У нас был план. В воскресенье я была у моря.
+> Y | I waited all day. Tom was not there. | Я ждала весь день. Тома там не было.
+> A | But look! He loved you. Read this. | Но посмотрите! Он любил вас. Прочтите.
+> N | Mary reads. Her hands are cold. | Мэри читает. Её руки холодные.
+> Y | This letter says: wait for me at six in the morning! | Тут написано: жди меня в шесть утра!
+Q Where was Mary that Sunday? | Где Мэри была в то воскресенье? | At the sea | At the bank | In Dublin
+Q How does Mary feel? | Что чувствует Мэри? | She is sad | She is hungry | She is angry with Anna
+C Они были у моря в один день, но в разное время. Кто не отдал ей письмо?
+
+# Вспоминаем молодость | framed-picture
+W photo | фотография | framed-picture | This is an old [photo]. | Это старая фотография.
+W young | молодой | baby | He was [young] and strong. | Он был молодым и сильным.
+W dance | танцевать | woman-dancing | We [dance] every Saturday. | Мы танцуем каждую субботу.
+W music | музыка | musical-notes | I like old [music]. | Мне нравится старая музыка.
+W yesterday | вчера | tear-off-calendar | [Yesterday] I was at home. | Вчера я была дома.
+P What did you do yesterday? | Что вы делали вчера? | I was at home. | Я была дома. | I am a photo. | It's on the left.
+T Прошлое: am и is превращаются в was, are превращается в were. I am, сейчас. I was, раньше.
+G Yesterday I ___ at home. | was | am | is | Вчера я была дома.
+G They ___ young. | were | was | is | Они были молоды.
+X was | был, была | were | были
+S Старая фотография | home | mary framed-picture musical-notes
+> Y | Look at this photo. This is me. I was twenty. | Посмотрите на фото. Это я. Мне было двадцать.
+> A | You were beautiful! And who is this? | Вы были красавицей! А это кто?
+> Y | This is Tom. We danced every Saturday. | Это Том. Мы танцевали каждую субботу.
+> Y | And this girl was my best friend. | А эта девушка была моей лучшей подругой.
+> A | What is her name? | Как её зовут?
+> Y | Rose. Her name is Rose. | Роза. Её зовут Роза.
+Q What did Tom and Mary do on Saturdays? | Что делали Том и Мэри по субботам? | They danced | They cooked | They slept
+Q Who was Mary's best friend? | Кто был лучшей подругой Мэри? | Rose | Anna | The nurse
+C Лучшая подруга и сестра Тома. Ей доверили передать письмо.
+
+# В саду | sunflower
+W flower | цветок | tulip | This [flower] is for you. | Этот цветок вам.
+W tree | дерево | deciduous-tree | The [tree] is very tall. | Дерево очень высокое.
+W bird | птица | bird | A [bird] sings in the morning. | Утром поёт птица.
+W grow | расти, выращивать | seedling | I [grow] tomatoes. | Я выращиваю помидоры.
+W beautiful | красивый | bouquet | What a [beautiful] day! | Какой красивый день!
+P What a beautiful garden! | Какой красивый сад! | Thank you, I love flowers. | Спасибо, я люблю цветы. | Sorry, I am late. | It's a big bus.
+T Есть, находится: There is a tree, там дерево. There are trees, там деревья.
+G There ___ a bird in the tree. | is | are | am | На дереве птица.
+G There ___ many flowers. | are | is | be | Там много цветов.
+X tree | дерево | three | три
+S Лаки копает | garden | dog deciduous-tree package
+> N | Anna works in the garden. She grows flowers. | Анна работает в саду. Она выращивает цветы.
+> N | Lucky runs to the old tree. | Лаки бежит к старому дереву.
+> A | Lucky, no! Not my flowers! | Лаки, нет! Только не мои цветы!
+> N | But the dog doesn't stop. | Но собака не останавливается.
+> M | Anna, come here! There is a box under the tree! | Анна, идите сюда! Под деревом коробка!
+> N | The box is old. It is closed. | Коробка старая. Она закрыта.
+Q What does Anna grow? | Что выращивает Анна? | Flowers | Apples | Eggs
+Q What is under the tree? | Что под деревом? | A box | A bird | A bag
+C Железная коробка в земле. А ключа нет.
+
+# Животные | dog-face
+W dog | собака | dog | My [dog] is very clever. | Моя собака очень умная.
+W cat | кошка | cat | The [cat] is sleeping. | Кошка спит.
+W horse | лошадь | horse | The [horse] is brown. | Лошадь коричневая.
+W box | коробка | package | What is in the [box]? | Что в коробке?
+W open | открывать, открыто | open-file-folder | Can you [open] the window? | Можете открыть окно?
+P Be careful! | Осторожно! | OK, I'm careful. | Хорошо, я осторожно. | It's a white box. | Nice to meet you.
+T Происходит прямо сейчас: добавьте ing. The cat is sleeping, кошка сейчас спит.
+G The dog is ___. | running | run | runs | Собака бежит.
+G Look! It is ___. | raining | rain | rains | Смотрите! Идёт дождь.
+X cat | кошка | cut | резать
+S Десять писем | garden | package envelope michael anna
+> A | Can you open the box? | Можете открыть коробку?
+> M | I have an old key. Wait. Yes, it is open! | У меня есть старый ключ. Подождите. Да, открыта!
+> N | There are ten letters in the box. | В коробке десять писем.
+> A | They are all for Mary. | Они все для Мэри.
+> M | And they are all from Tom. From Canada. | И все они от Тома. Из Канады.
+> A | Mary didn't read them. Who did this? | Мэри их не читала. Кто это сделал?
+Q How many letters are in the box? | Сколько писем в коробке? | Ten | Two | Fifty
+Q Who are the letters from? | От кого письма? | From Tom | From Anna | From the bank
+C Десять писем, и ни одно не дошло. Кто закопал их в саду?
+
+# Дни недели | spiral-calendar
+W Monday | понедельник | - | The shop is closed on [Monday]. | Магазин закрыт в понедельник.
+W Tuesday | вторник | - | I see the doctor on [Tuesday]. | Я иду к врачу во вторник.
+W Thursday | четверг | - | My son comes on [Thursday]. | Мой сын приедет в четверг.
+W Saturday | суббота | - | We dance on [Saturday]. | Мы танцуем в субботу.
+W Sunday | воскресенье | - | On [Sunday] we go to church. | В воскресенье мы идём в церковь.
+P See you on Saturday! | Увидимся в субботу! | See you! | Увидимся! | It's in the kitchen. | It's a green door.
+T С днями недели говорим on: on Monday, в понедельник. И пишем их с большой буквы.
+G See you ___ Sunday! | on | in | at | Увидимся в воскресенье!
+G Today is Monday. Tomorrow is ___. | Tuesday | Thursday | Sunday | Сегодня понедельник. Завтра вторник.
+X Tuesday | вторник | Thursday | четверг
+S Буква R | home | anna envelope magnifying-glass-tilted-left
+> N | It is Monday. Anna looks at the box. | Понедельник. Анна рассматривает коробку.
+> N | There is a letter on the box. It is R. | На коробке есть буква. Это R.
+> A | R is for Rose! | R значит Роза!
+> M | My sister? No. I don't believe it. | Моя сестра? Нет. Я не верю.
+> A | Rose lived in this house, right? | Роза жила в этом доме, да?
+> M | Yes. It was our family's house. | Да. Это был дом нашей семьи.
+Q What letter is on the box? | Какая буква на коробке? | R | A | M
+Q Whose house was it? | Чей это был дом? | Michael's family's | The doctor's | Mary's
+C Вот почему Роза ходит под окнами. Анна идёт к ней.
+
+# В дороге | automobile
+W car | машина | automobile | My [car] is red. | Моя машина красная.
+W train | поезд | locomotive | The [train] is late. | Поезд опаздывает.
+W ticket | билет | ticket | I need a [ticket]. | Мне нужен билет.
+W plane | самолёт | airplane | The [plane] is big. | Самолёт большой.
+W stop | остановка, останавливаться | bus-stop | This is my [stop]. | Это моя остановка.
+P One ticket to Dublin, please. | Один билет до Дублина, пожалуйста. | Here is your ticket. | Вот ваш билет. | I have a horse. | It's too young.
+T Едем чем-то: by bus, by train, by car. А пешком: on foot.
+G I go to Dublin ___ train. | by | on | in | Я еду в Дублин поездом.
+G The train ___ at nine. | goes | go | going | Поезд идёт в девять.
+X ticket | билет | chicken | курица
+S Роза говорит правду | street | rose anna envelope
+> A | Rose, please stop. I know about the box. | Роза, остановитесь, пожалуйста. Я знаю о коробке.
+> N | Rose starts to cry. | Роза начинает плакать.
+> R | Tom wanted to go away with Mary. | Том хотел уехать с Мэри.
+> R | I was afraid. I didn't want to lose my brother. | Я боялась. Я не хотела потерять брата.
+> R | So I took the letters. But he went away. | И я забрала письма. А он всё равно уехал.
+> A | Oh, Rose. Fifty years! | Ох, Роза. Пятьдесят лет!
+Q Who took the letters? | Кто забрал письма? | Rose | Michael | The nurse
+Q Why did Rose do it? | Почему Роза это сделала? | She was afraid | She was hungry | She was late
+C Роза потеряла и брата, и подругу. Можно ли это исправить?
+
+# Весь мир | globe-showing-europe-africa
+W world | мир | globe-showing-europe-africa | The [world] is big. | Мир большой.
+W country | страна | world-map | What [country] are you from? | Из какой вы страны?
+W city | город | cityscape | Dublin is a big [city]. | Дублин большой город.
+W ship | корабль | ship | The [ship] is white. | Корабль белый.
+W mountain | гора | snow-capped-mountain | We live near a [mountain]. | Мы живём у горы.
+P Where are you from? | Откуда вы? | I'm from a small town. | Я из маленького городка. | I'm from Tuesday. | I'm very hungry.
+T Откуда: I am from. Где живу: I live in. I am from Italy, but I live in Ireland.
+G I ___ in Ireland. | live | lives | living | Я живу в Ирландии.
+G He is ___ Canada. | from | on | by | Он из Канады.
+X city | город | sister | сестра
+S Где Том? | sea | michael globe-showing-americas anna
+> A | Michael, where is Tom now? | Майкл, где сейчас Том?
+> M | He lives in Canada. In a small city near the mountains. | Он живёт в Канаде. В маленьком городе у гор.
+> A | Do you talk to him? | Вы с ним разговариваете?
+> M | No. We had a fight thirty years ago. | Нет. Мы поссорились тридцать лет назад.
+> A | He is your brother. Write to him! | Он ваш брат. Напишите ему!
+> M | You are right, Anna. It is time. | Вы правы, Анна. Пора.
+Q Where does Tom live? | Где живёт Том? | In Canada | In Dublin | On a ship
+Q What does Anna say? | Что говорит Анна? | Write to him | Go to the shop | Buy a car
+C Майкл садится писать брату впервые за тридцать лет.
