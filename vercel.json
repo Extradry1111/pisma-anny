@@ -3,17 +3,45 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
-  "regions": ["fra1"],
+  "regions": [
+    "fra1"
+  ],
   "schedules": {
     "remind": {
-      "schedule": "0,30 6-21 * * *",
+      "schedule": "0 10,14 * * *",
+      "timezone": "Europe/Dublin",
+      "path": "/api/remind",
+      "requestMethod": "GET"
+    },
+    "remind-half": {
+      "schedule": "30 18 * * *",
       "timezone": "Europe/Dublin",
       "path": "/api/remind",
       "requestMethod": "GET"
     }
   },
   "headers": [
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "X-Content-Type-Options", "value": "nosniff" }] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
   ]
 }

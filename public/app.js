@@ -184,15 +184,13 @@ function settings() {
   app.innerHTML = `<h1>Настройки</h1><div class="stack" style="margin-top:16px">${installCard()}
   <section class="card stack"><h2>Напоминания</h2>
   ${framed ? '<p class="soft">Заработают, когда приложение будет стоять на телефоне.</p>' : need ? '<p class="soft">Заработают, когда откроете приложение с иконки на экране.</p>' : !canPush() ? '<p class="soft">Этот браузер не умеет присылать уведомления. На Android откройте страницу в Chrome.</p>' : `
-  <p class="soft">Три раза в день. Посмотрели серию, и сегодня больше не побеспокоим.</p>
-  ${["Утром", "Днём", "Вечером"].map((n, i) => `<label class="tm"><span>${n}</span><input class="field" type="time" data-tm="${i}" value="${esc(S.times[i])}" required></label>`).join("")}
-  <button class="btn ${S.push ? "alt" : ""}" id="pb">${S.push ? "Выключить" : "Включить напоминания"}</button>`}<p role="status" id="pm">${S.push ? "Включены. Могут прийти чуть позже, в пределах получаса." : ""}</p></section>
+  <p><b>В 10:00, 14:00 и 18:30</b> по ирландскому времени.</p><p class="soft">Посмотрели серию, и сегодня больше не побеспокоим.</p>
+  <button class="btn ${S.push ? "alt" : ""}" id="pb">${S.push ? "Выключить" : "Включить напоминания"}</button>`}<p role="status" id="pm">${S.push ? "Включены. Могут прийти минут на 15 позже." : ""}</p></section>
   <section class="card stack"><h2>Размер букв</h2><div class="two"><button class="btn ${S.big ? "alt" : ""}" data-big="">Обычный</button><button class="btn ${S.big ? "" : "alt"}" data-big="1">Крупнее</button></div></section></div>`;
   bindInstall();
   $$("[data-big]").forEach((b) => { b.onclick = () => { S.big = !!b.dataset.big; save(); size(); settings(); }; });
   const msg = (t) => { $("#pm").textContent = t; };
   if (!$("#pb")) return;
-  $$("[data-tm]").forEach((x) => { x.onchange = () => { if (!x.value) return; if (x.value < "08:00" || x.value > "21:00") { x.value = S.times[x.dataset.tm]; return msg("Выберите время с 8:00 до 21:00."); } S.times[x.dataset.tm] = x.value; save(); sync().then(() => S.push && msg("Сохранено.")).catch((e) => msg(pushErr(e))); }; });
   $("#pb").onclick = async (e) => {
     const b = e.currentTarget; b.disabled = true; msg("Минутку…");
     try {

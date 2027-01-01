@@ -1,7 +1,7 @@
 import { local, ready, redis, send } from "../lib/store.js";
-import { message, slot } from "../lib/remind.js";
+import { TZ, message, slot } from "../lib/remind.js";
 
-// Вызывается раз в полчаса с 6 до 21:30 по Дублину: на бесплатном Vercel лимит 5000 запусков в месяц на все проекты. Лишний вызов безвреден: каждое напоминание уходит один раз в день.
+// Вызывается 3 раза в день по расписанию из vercel.json.
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (!ready) return res.status(503).json({ error: "no-db" });
@@ -11,7 +11,7 @@ export default async function handler(req, res) {
     const k = all[i];
     try {
       const rec = JSON.parse(all[i + 1]);
-      const now = local(rec.tz);
+      const now = local(TZ);
       const n = slot(rec, now);
       if (!n) continue;
       const lock = `sent:${k}:${now.date}:${n}`;
