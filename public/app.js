@@ -131,7 +131,7 @@ function home() {
   const mon = addDays(-((new Date().getDay() + 6) % 7));
   app.innerHTML = `<div class="stack">
   <section class="env"><div><div class="top2"><div><p class="soft">${did ? "На сегодня всё. Завтра:" : run ? "Вы остановились здесь" : "Вам письмо"}</p><h1>Серия ${i + 1}. ${esc(d.st[0])}</h1></div>${stamp(i)}</div>
-  ${did ? "" : `<button class="btn red" data-go="next">${run ? "Продолжить" : "Открыть письмо"}</button><p class="soft small">Минут 10. Можно делать по частям.</p>`}</div></section>
+  ${did ? "" : `<button class="btn red" data-go="next">${run ? "Продолжить" : "Открыть письмо"}</button><p class="soft small">Минут 10-15. Можно делать по частям.</p>`}</div></section>
   ${did ? `${Object.keys(S.cards).length > 3 ? '<button class="btn" data-go="rep">Повторить слова</button>' : ""}<button class="btn alt" data-go="next">${run ? "Продолжить следующую серию" : "Открыть следующую сейчас"}</button>` : ""}
   <section class="card phrase"><div><span class="soft small">Фраза дня</span><b lang="en">${esc(showP.p[0])}</b><span>${esc(showP.p[1])}</span></div><button class="ib" data-ph aria-label="Послушать фразу дня">${IC.play}</button></section>
   ${installCard()}
@@ -210,11 +210,14 @@ const near = (w, n, ok) => { // неверные варианты: сначал�
   for (const x of [...shuffle(same), ...past]) { if (r.length === n) break; if (x.en === w.en || !ok(x) || seen.has(x.ic || x.ru)) continue; seen.add(x.ic || x.ru); r.push(x.en); }
   return r;
 };
-const qHear = (w) => w.ic ? { t: "pic", w: w.en, o: shuffle([w.en, ...near(w, 3, (x) => x.ic)]) } : { t: "ru", w: w.en, o: shuffle([w.en, ...near(w, 2, () => true)]) };
-const qSay = (w) => ({ t: "say", w: w.en, o: shuffle([w.en, ...near(w, 2, () => true)]) });
-const qBuild = (w) => ({ t: "build", w: w.en, en: plain(w.ex), ru: w.exr, d: w.day });
+const qHear = (w) => w.ic ? { t: "pic", w: w.en, o: shuffle([w.en, ...near(w, 3, (x) => x.ic)]) } : { t: "ru", w: w.en, o: shuffle([w.en, ...near(w, 3, () => true)]) };
+const qHole = (w) => ({ t: "hole", w: w.en, o: shuffle([w.en, ...near(w, 3, () => true)]) });
+const qSay = (w) => ({ t: "say", w: w.en, o: shuffle([w.en, ...near(w, 3, () => true)]) });
+/** лишние слова для сборки фразы: сначала одно, с десятого урока два */
+const spare = (en, day) => { const have = new Set(en.toLowerCase().replace(/[^a-z' ]/g, "").split(" ")); return shuffle(DAYS[day].w.map((x) => x[0]).filter((x) => !have.has(x.toLowerCase()))).slice(0, day < 9 ? 1 : 2); };
+const qBuild = (w) => ({ t: "build", w: w.en, en: plain(w.ex), ru: w.exr, d: w.day, x: spare(plain(w.ex), w.day) });
 const qSpell = (w) => /^[a-zA-Z]{3,7}$/.test(w.en) ? { t: "spell", w: w.en } : qSay(w);
-const qOld = (k) => { const w = word(k), b = S.cards[k].b; return b < 1 ? qHear(w) : b === 1 ? qSay(w) : b === 2 ? qBuild(w) : qSpell(w); };
+const qOld = (k) => { const w = word(k), b = S.cards[k].b; return b < 1 ? qHear(w) : b === 1 ? (Math.random() < .5 ? qHole(w) : qSay(w)) : b === 2 ? qBuild(w) : qSpell(w); };
 const qMix = ([a, b]) => [{ t: "cmp", a, b }, { t: "two", w: a, o: shuffle([a, b]) }, { t: "two", w: b, o: shuffle([a, b]) }];
 
 function lesson(n) {
@@ -225,18 +228,18 @@ function lesson(n) {
   const mix = S.mix.length ? qMix(S.mix[0]) : [];
   start({ n, kind: "lesson", q: [
     ...old, ...mix,
-    ...card(W[0]), ...card(W[1]), ...card(W[2]), qHear(W[1]), qHear(W[0]), qHear(W[2]),
-    ...card(W[3]), ...card(W[4]), qHear(W[4]), qHear(W[3]),
-    qSay(W[0]), qBuild(W[2]), n > 2 ? qSpell(W[1]) : qSay(W[1]), qBuild(W[4]),
-    { t: "phrase", d: day }, { t: "build", en: d.p[0], ru: d.p[1], d: day }, { t: "reply", d: day, o: shuffle([2, 4, 5]) },
+    ...card(W[0]), ...card(W[1]), ...card(W[2]), qHear(W[1]), qHole(W[0]), qHear(W[2]),
+    ...card(W[3]), ...card(W[4]), qHole(W[4]), qHear(W[3]),
+    qSay(W[0]), qBuild(W[2]), qSpell(W[1]), qBuild(W[4]),
+    { t: "phrase", d: day }, { t: "build", en: d.p[0], ru: d.p[1], d: day, x: spare(d.p[0], day) }, { t: "reply", d: day, o: shuffle([2, 4, 5]) },
     { t: "tip", d: day }, { t: "gram", d: day, i: 0, o: shuffle([1, 2, 3]) }, { t: "gram", d: day, i: 1, o: shuffle([1, 2, 3]) },
     { t: "pair", d: day }, { t: "ear", d: day, a: 2 }, { t: "ear", d: day, a: 0 },
-    { t: "story", d: day, i: 0 }, { t: "q", d: day, i: 0, o: shuffle([2, 3, 4]) }, { t: "q", d: day, i: 1, o: shuffle([2, 3, 4]) },
+    { t: "story", d: day, i: 0 }, { t: "q", d: day, i: 0, o: shuffle([2, 3, 4]) }, { t: "q", d: day, i: 1, o: shuffle([2, 3, 4]) }, { t: "tf", d: day },
   ] });
 }
 function practice() {
   const all = Object.keys(S.cards).filter(word), ks = [...new Set([...due(), ...shuffle(all)])].slice(0, 10);
-  start({ n: -1, kind: "rep", q: [...(S.mix.length ? qMix(S.mix[0]) : []), ...ks.map((k, i) => S.cards[k].b > 1 ? qOld(k) : [qHear, qSay, qBuild][i % 3](word(k)))] });
+  start({ n: -1, kind: "rep", q: [...(S.mix.length ? qMix(S.mix[0]) : []), ...ks.map((k, i) => S.cards[k].b > 1 ? qOld(k) : [qHole, qSay, qBuild][i % 3](word(k)))] });
 }
 function start(run) {
   L = { done: 0, ok: 0, all: 0, ...run };
@@ -288,30 +291,33 @@ function choose(el, sel, right, fin) {
   const b = $$(sel, el);
   b.forEach((x, i) => { x.onclick = () => { b.forEach((y, j) => { y.disabled = true; y.classList.add(j === right ? "good" : j === i ? "wrong" : "dim"); }); fin(i, i === right); }; });
 }
-function pickWord(s, el) {
+function pickWord(s, el, play) {
   const w = word(s.w);
   choose(el, "[data-o]", s.o.indexOf(s.w), (i, good) => {
     const x = word(s.o[i]); if (!good) confuse(s.w, x.en);
-    result(s, good, good ? eq(w) : `${eq(w)}<br>А вы выбрали <span lang="en">${esc(x.en)}</span>, это ${esc(x.ru)}.`, wl(w));
+    result(s, good, good ? eq(w) : `${eq(w)}<br>А вы выбрали <span lang="en">${esc(x.en)}</span>, это ${esc(x.ru)}.`, play || wl(w));
   });
 }
-function tiles(s, el, ft, bits, join, fin) {
-  const t = shuffle(bits), out = [], ok = bits.join(join);
+function tiles(s, el, ft, bits, join, fin, extra = []) {
+  const t = shuffle([...bits, ...extra]), out = [];
   ft.innerHTML = '<button class="btn" id="ck" disabled>Проверить</button>';
   const o = $(".out", el), n = $(".in", el);
   const draw = () => {
     o.innerHTML = out.map((i) => `<button class="tile" lang="en" data-x="${i}">${esc(t[i])}</button>`).join("");
     n.innerHTML = t.map((x, i) => `<button class="tile ${out.includes(i) ? "used" : ""}" lang="en" data-n="${i}">${esc(x)}</button>`).join("");
-    $("#ck").disabled = out.length !== t.length;
+    $("#ck").disabled = !out.length || (!extra.length && out.length !== t.length);
     $$("[data-n]", n).forEach((b) => { b.onclick = () => { out.push(+b.dataset.n); draw(); }; });
     $$("[data-x]", o).forEach((b) => { b.onclick = () => { out.splice(out.indexOf(+b.dataset.x), 1); draw(); }; });
   };
   draw();
-  $("#ck").onclick = () => { $$(".tile", el).forEach((b) => { b.disabled = true; }); fin(out.map((i) => t[i]).join(join) === ok); };
+  $("#ck").onclick = () => { $$(".tile", el).forEach((b) => { b.disabled = true; }); // «Can you please help me» и «Can you help me please» одинаково верны
+    const noPl = (w) => w.filter((x) => x.toLowerCase() !== "please").join(join), mine = out.map((i) => t[i]);
+    fin(mine.length === bits.length && noPl(mine) === noPl(bits) && mine.filter((x) => /^please$/i.test(x)).length === bits.filter((x) => /^please$/i.test(x)).length); };
 }
 const contBtn = (ft, label = "Дальше") => { ft.innerHTML = `<button class="btn" id="nx">${label}</button>`; $("#nx").onclick = next; };
 const hole = '<span class="gap" role="img" aria-label="пропуск"></span>';
 
+const bindTr = (el) => { const b = $("[data-tr]", el); b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); }; };
 const V = {
   card(s, el, ft) {
     const w = word(s.w);
@@ -320,27 +326,32 @@ const V = {
     bindSound(el, [[w.en, w.day], [plain(w.ex), w.day]]); contBtn(ft);
   },
   pic(s, el) {
-    el.innerHTML = `<p class="task">Послушайте и найдите картинку</p>${sound}<p class="en" lang="en" style="text-align:center;margin-top:12px">${esc(s.w)}</p><div class="pics">${s.o.map((k, i) => `<button data-o aria-label="Картинка ${i + 1}">${img(word(k).ic)}</button>`).join("")}</div>`;
+    el.innerHTML = `<p class="task">Послушайте и найдите картинку</p>${sound}<div class="pics">${s.o.map((k, i) => `<button data-o aria-label="Картинка ${i + 1}">${img(word(k).ic)}</button>`).join("")}</div>`;
     bindSound(el, wl(word(s.w))); pickWord(s, el);
   },
   ru(s, el) {
-    el.innerHTML = `<p class="task">Послушайте. Что это значит?</p>${sound}<p class="en" lang="en" style="text-align:center;margin-top:12px">${esc(s.w)}</p><div class="opts">${s.o.map((k) => `<button class="opt" data-o>${esc(word(k).ru)}</button>`).join("")}</div>`;
+    el.innerHTML = `<p class="task">Послушайте. Что это значит?</p>${sound}<div class="opts">${s.o.map((k) => `<button class="opt" data-o>${esc(word(k).ru)}</button>`).join("")}</div>`;
     bindSound(el, wl(word(s.w))); pickWord(s, el);
   },
   say(s, el) {
     const w = word(s.w);
-    el.innerHTML = `<p class="task">Как это по-английски?</p><div class="card wordcard">${img(w.ic)}<p class="say">${esc(w.ru)}</p></div><div class="opts">${s.o.map((k) => `<button class="opt" lang="en" data-o>${esc(k)}</button>`).join("")}</div>`;
+    el.innerHTML = `<p class="task">Как это по-английски?</p><div class="card wordcard sm">${img(w.ic)}<p class="say">${esc(w.ru)}</p></div><div class="opts">${s.o.map((k) => `<button class="opt" lang="en" data-o>${esc(k)}</button>`).join("")}</div>`;
     pickWord(s, el);
+  },
+  hole(s, el) {
+    const w = word(s.w);
+    el.innerHTML = `<p class="task">Какое слово пропущено?</p><div class="card"><p class="say" lang="en">${esc(w.ex).replace(/\[.+?\]/, hole)}</p><p class="soft" style="text-align:center;margin-top:8px">${esc(w.exr)}</p></div><div class="opts">${s.o.map((k) => `<button class="opt" lang="en" data-o>${esc(k)}</button>`).join("")}</div>`;
+    pickWord(s, el, [[plain(w.ex), w.day]]);
   },
   spell(s, el, ft) {
     const w = word(s.w);
-    el.innerHTML = `<p class="task">Соберите слово из букв</p><div class="card wordcard">${img(w.ic)}<p class="say">${esc(w.ru)}</p>${sound}</div><div class="tiles out" aria-label="Ваше слово"></div><div class="tiles in"></div>`;
+    el.innerHTML = `<p class="task">Соберите слово из букв</p><div class="card wordcard sm">${img(w.ic)}<p class="say">${esc(w.ru)}</p><div class="sound"><button class="play" data-play>${IC.play}Послушать</button></div></div><div class="tiles out" aria-label="Ваше слово"></div><div class="tiles in"></div>`;
     bindSound(el, wl(w)); tiles(s, el, ft, [...w.en], "", (g) => result(s, g, eq(w), wl(w)));
   },
   build(s, el, ft) {
-    el.innerHTML = `<p class="task">Соберите фразу. Нажимайте слова по порядку</p>${sound}<p class="ru" style="text-align:center;margin-top:14px">${esc(s.ru)}</p><div class="tiles out" aria-label="Ваша фраза"></div><div class="tiles in"></div>`;
-    bindSound(el, [[s.en, s.d]]);
-    tiles(s, el, ft, s.en.replace(/[.,!?]/g, "").split(" "), " ", (g) => result(s, g, `<b lang="en">${esc(s.en)}</b>`, [[s.en, s.d]]));
+    el.innerHTML = `<p class="task">Соберите фразу по-английски${s.x?.length ? (s.x.length > 1 ? ". Два слова лишние" : ". Одно слово лишнее") : ""}</p><div class="card"><p class="say">${esc(s.ru)}</p></div><div class="sound" style="margin-top:12px"><button class="play" data-play>${IC.play}Подсказка</button></div><div class="tiles out" aria-label="Ваша фраза"></div><div class="tiles in"></div>`;
+    bindSound(el, [[s.en, s.d]], false);
+    tiles(s, el, ft, s.en.replace(/[.,!?]/g, "").split(" "), " ", (g) => result(s, g, `<b lang="en">${esc(s.en)}</b>`, [[s.en, s.d]]), s.x);
   },
   phrase(s, el, ft) {
     const p = DAYS[s.d].p;
@@ -396,9 +407,15 @@ const V = {
   },
   q(s, el) {
     const q = DAYS[s.d].q[s.i];
-    el.innerHTML = `<p class="task">Вопрос по серии</p><div class="bub a"><span lang="en">${esc(q[0])}</span><button class="ib" data-play aria-label="Послушать">${IC.play}</button></div><p class="soft" style="margin-top:8px">${esc(q[1])}</p><div class="opts">${s.o.map((i) => `<button class="opt" lang="en" data-o>${esc(q[i])}</button>`).join("")}</div>`;
-    bindSound(el, [[q[0], s.d]]);
+    el.innerHTML = `<p class="task">Вопрос по серии</p><div class="bub a"><span lang="en">${esc(q[0])}</span><button class="ib" data-play aria-label="Послушать">${IC.play}</button></div><button class="link" data-tr>Перевести вопрос</button><p class="soft" hidden>${esc(q[1])}</p><div class="opts">${s.o.map((i) => `<button class="opt" lang="en" data-o>${esc(q[i])}</button>`).join("")}</div>`;
+    bindTr(el); bindSound(el, [[q[0], s.d]]);
     choose(el, "[data-o]", s.o.indexOf(2), (_, g) => result(s, g, `<b lang="en">${esc(q[2])}</b>`, [[q[2], s.d]]));
+  },
+  tf(s, el) {
+    const v = DAYS[s.d].v, yes = v[0] === "+";
+    el.innerHTML = `<p class="task">Так было в серии или нет?</p><div class="bub a"><span lang="en">${esc(v[1])}</span><button class="ib" data-play aria-label="Послушать">${IC.play}</button></div><button class="link" data-tr>Перевести</button><p class="soft" hidden>${esc(v[2])}</p><div class="opts"><button class="opt" data-o>Да, правда</button><button class="opt" data-o>Нет, неправда</button></div>`;
+    bindTr(el); bindSound(el, [[v[1], s.d]]);
+    choose(el, "[data-o]", yes ? 0 : 1, (_, g) => result(s, g, `<b lang="en">${esc(v[1])}</b><br>${esc(v[2])} ${yes ? "Это правда." : "Это неправда."}`));
   },
 };
 

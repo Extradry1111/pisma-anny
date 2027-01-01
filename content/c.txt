@@ -4,7 +4,7 @@ W send | отправлять | outbox-tray | [Send] me a photo. | Отправ�
 W computer | компьютер | laptop | The [computer] is slow today. | Компьютер сегодня медленный.
 W question | вопрос | red-question-mark | I have a [question]. | У меня вопрос.
 W answer | ответ, отвечать | index-pointing-up | I don't know the [answer]. | Я не знаю ответа.
-P Did you get my message? | Вы получили моё сообщение? | Yes, I did. Thank you. | Да, получила. Спасибо. | Yes, I'm a computer. | No, it's a mountain.
+P Did you get my message? | Вы получили моё сообщение? | Yes, I did. Thank you. | Да, получила. Спасибо. | Yes, I do. | No, I am not.
 T Спрашиваем о прошлом через Did: Did you call? Вы звонили? После did слово не меняется.
 G ___ you get my message? | Did | Are | Is | Вы получили моё сообщение?
 G I didn't ___ the answer. | know | knew | knows | Я не знала ответа.
@@ -16,8 +16,9 @@ S Три дня тишины | home | michael laptop speech-balloon
 > M | He is angry with me. | Он на меня сердится.
 > N | Then the computer makes a sound. | Потом компьютер издаёт звук.
 > T | Is Mary alive? I am coming. | Мэри жива? Я еду.
-Q How many days did Michael wait? | Сколько дней ждал Майкл? | Three | Ten | One
-Q What does Tom say? | Что говорит Том? | I am coming | I am angry | I am tired
+Q Why does Michael think Tom is angry? | Почему Майкл думает, что Том сердится? | There is no answer | Tom says so | Rose tells him
+Q What does Tom ask about? | О чём спрашивает Том? | About Mary | About the house | About his letters
+V - | Tom answers the next day. | Том отвечает на следующий день.
 C Том летит через океан. А Мэри ещё ничего не знает.
 
 # Одежда | dress
@@ -26,7 +27,7 @@ W coat | пальто | coat | Put on your [coat]. | Наденьте пальт
 W shoes | обувь, туфли | high-heeled-shoe | These [shoes] are new. | Эти туфли новые.
 W hat | шляпа, шапка | womans-hat | Your [hat] is very nice. | Ваша шляпа очень милая.
 W glasses | очки | glasses | I can't read without [glasses]. | Я не могу читать без очков.
-P It's too big for me. | Мне это велико. | Try this one. | Примерьте вот это. | It's Monday today. | I have two sons.
+P It's too big for me. | Мне это велико. | Try this one. | Примерьте вот это. | It's too cold today. | I like this hat too.
 T Too значит «слишком»: too big, слишком большой. Too small, слишком маленький.
 G This coat is ___ small. | too | to | two | Это пальто слишком маленькое.
 G I ___ buy a new dress. | want to | want | wants to | Я хочу купить новое платье.
@@ -38,8 +39,9 @@ S Синее платье | street | mary dress anna
 > Y | This dress is too long. This one is too small. | Это платье слишком длинное. Это слишком маленькое.
 > N | Then Mary puts on a blue dress. | Потом Мэри надевает синее платье.
 > A | Oh, Mary! It is perfect! | Ох, Мэри! Оно идеальное!
-Q When is Tom coming? | Когда приезжает Том? | On Friday | On Monday | Yesterday
-Q What colour is the dress? | Какого цвета платье? | Blue | Black | Red
+Q Why is Mary worried? | Почему Мэри волнуется? | She has nothing to wear | She has no money | She is angry with Tom
+Q What is wrong with the first dress? | Что не так с первым платьем? | It is too long | It is too small | It is too old
+V + | Mary puts on a blue dress. | Мэри надевает синее платье.
 C Платье есть. Осталось дожить до пятницы.
 
 # В аэропорту | airplane-arrival
@@ -48,7 +50,7 @@ W suitcase | чемодан | luggage | My [suitcase] is black. | Мой чем�
 W passport | паспорт | passport-control | Show me your [passport], please. | Покажите паспорт, пожалуйста.
 W late | поздно, опаздывать | alarm-clock | Sorry, I am [late]. | Простите, я опоздала.
 W exit | выход | person-running | Where is the [exit]? | Где выход?
-P Where is the exit, please? | Где выход, подскажите? | It's over there. | Вон там. | It's my passport. | She is young.
+P Where is the exit, please? | Где выход, подскажите? | It's over there. | Вон там. | It's my suitcase. | I'm late.
 T Просим показать: Show me. Просим дать: Give me. И всегда добавляем please.
 G ___ me your ticket, please. | Show | Shows | Showing | Покажите билет, пожалуйста.
 G My plane ___ late yesterday. | was | is | were | Вчера мой самолёт опоздал.
@@ -60,8 +62,9 @@ S Где же он? | street | mary anna airplane-arrival luggage
 > N | People come out with suitcases. | Люди выходят с чемоданами.
 > N | One hour. Two hours. No Tom. | Час. Два часа. Тома нет.
 > Y | He didn't come. Again. | Он не пришёл. Опять.
-Q Where are Anna and Mary? | Где Анна и Мэри? | At the airport | At the church | In the garden
-Q Does Tom come out? | Том выходит? | No, he doesn't | Yes, he does | He comes with Rose
+Q What does Mary have in her hands? | Что у Мэри в руках? | A white flower | A red umbrella | An old letter
+Q How long do they wait? | Сколько они ждут? | Two hours | Five minutes | All night
+V - | The plane didn't come. | Самолёт не прилетел.
 C Самолёт прилетел, Том был в списке пассажиров. Куда он делся?
 
 # Просим помощи | ring-buoy
@@ -70,7 +73,7 @@ W police | полиция | police-officer | Call the [police]! | Вызовит
 W find | найти | magnifying-glass-tilted-left | I can't [find] my keys. | Я не могу найти ключи.
 W problem | проблема | warning | We have a [problem]. | У нас проблема.
 W fire | огонь, пожар | fire | There is a [fire]! | Пожар!
-P Can you help me, please? | Можете мне помочь? | Of course. What's wrong? | Конечно. Что случилось? | I like cake. | I'm from Dublin.
+P Can you help me, please? | Можете мне помочь? | Of course. What's wrong? | Конечно. Что случилось? | I found my keys. | I don't have a problem.
 T Потеряли что-то: I lost my key, я потеряла ключ. Не можете найти: I can't find my key.
 G I ___ find my bag. | can't | don't can | am not | Я не могу найти сумку.
 G I ___ my phone yesterday. | lost | lose | losing | Вчера я потеряла телефон.
@@ -82,8 +85,9 @@ S Ищем Тома | rain | michael anna magnifying-glass-tilted-left
 > N | Michael thinks. Then he smiles. | Майкл думает. Потом улыбается.
 > M | Anna, read the letter again. | Анна, перечитайте письмо.
 > A | Wait for me at the sea. Oh! The sea! | Жди меня у моря. Ох! Море!
-Q Is Tom in the hotel? | Том в гостинице? | No, he isn't | Yes, he is | He is at the bank
-Q Where do they think Tom is? | Где, по их мнению, Том? | At the sea | At the shop | On the plane
+Q Where is Tom not? | Где Тома нет? | In the hotel | At the sea | In Ireland
+Q What helps them find Tom? | Что помогает им найти Тома? | The old letter | The police | Lucky
+V - | They call the police. | Они звонят в полицию.
 C Мэри уже бежит. В семьдесят с лишним лет, в новых туфлях.
 
 # У моря | beach-with-umbrella
@@ -92,7 +96,7 @@ W boat | лодка | sailboat | I see a small [boat]. | Я вижу мален�
 W swim | плавать | woman-swimming | I can't [swim]. | Я не умею плавать.
 W fish | рыба | tropical-fish | We had [fish] for dinner. | У нас на ужин была рыба.
 W sky | небо | sun-behind-small-cloud | The [sky] is blue today. | Сегодня небо синее.
-P I missed you. | Я скучала по вам. | I missed you too. | Я тоже скучал. | It's a blue fish. | It's three euros.
+P I missed you. | Я скучала по вам. | I missed you too. | Я тоже скучал. | I was at the beach. | I'm sorry, I'm late.
 T Прошлое часто делается через ed: wait, waited. Но есть упрямые слова: come, came. Go, went.
 G She ___ to the beach yesterday. | went | go | goes | Вчера она пошла на пляж.
 G He ___ for an hour. | waited | wait | waiting | Он ждал час.
@@ -104,8 +108,9 @@ S Воскресенье у моря | sunset | tom mary sailboat
 > Y | I am late. Fifty years late. | Я опоздала. На пятьдесят лет.
 > T | I can wait. I am good at it. | Я умею ждать. У меня это хорошо получается.
 > N | They laugh and they cry. The sky is red. | Они смеются и плачут. Небо красное.
-Q Who is on the beach? | Кто на пляже? | Tom | The police | Rose
-Q What did Mary say? | Что сказала Мэри? | I am late | I am hungry | Go away
+Q Who came to the beach first? | Кто пришёл на пляж первым? | Tom | Mary | Michael
+Q Why does Mary say she is late? | Почему Мэри говорит, что опоздала? | Tom waited for her fifty years ago | The plane was late | She lost the letter
+V - | Tom is angry with Mary. | Том сердится на Мэри.
 C Они нашли друг друга. Но одному человеку ещё надо попросить прощения.
 
 # Праздник | party-popper
@@ -114,7 +119,7 @@ W birthday | день рождения | birthday-cake | Happy [birthday]! | С 
 W present | подарок | wrapped-gift | This [present] is for you. | Этот подарок вам.
 W cook | готовить, повар | woman-cook | I [cook] every evening. | Я готовлю каждый вечер.
 W dinner | ужин | spaghetti | [Dinner] is ready! | Ужин готов!
-P I'm so sorry. | Мне очень жаль, простите. | It's OK. Come here. | Ничего. Иди сюда. | It's a big dinner. | It's on the left.
+P I'm so sorry. | Мне очень жаль, простите. | It's OK. Come here. | Ничего. Иди сюда. | Happy birthday! | You're welcome.
 T Sorry это «простите» за свой поступок. Excuse me это «извините», чтобы обратиться к человеку.
 G I am ___. I forgot. | sorry | excuse | please | Простите. Я забыла.
 G She ___ a cake yesterday. | made | make | makes | Вчера она испекла торт.
@@ -126,8 +131,9 @@ S Гостья | home | birthday-cake mary tom rose
 > R | Mary, I am so sorry. I was wrong. | Мэри, прости меня. Я была неправа.
 > N | Nobody speaks. The music stops. | Все молчат. Музыка смолкает.
 > Y | Come in, Rose. The tea is hot. | Входи, Роза. Чай горячий.
-Q Whose birthday is it? | У кого день рождения? | Mary's | Anna's | Rose's
-Q What does Mary say to Rose? | Что Мэри говорит Розе? | Come in | Go home | Call the police
+Q Why does Anna make a big dinner? | Почему Анна готовит большой ужин? | It is Mary's birthday | It is her birthday | Rose asks her
+Q What does Mary do when Rose says sorry? | Что делает Мэри, когда Роза просит прощения? | She asks her to come in | She closes the door | She goes home
+V - | Everybody talks when Rose comes. | Когда приходит Роза, все разговаривают.
 C Все помирились. Только Майкл весь вечер странно молчит.
 
 # Планы | clipboard
@@ -136,7 +142,7 @@ W travel | путешествовать | airplane-departure | I want to [travel
 W learn | учить, учиться | graduation-cap | I [learn] English every day. | Я учу английский каждый день.
 W dream | мечта, сон | thought-balloon | It was a good [dream]. | Это был хороший сон.
 W tomorrow | завтра | soon-arrow | See you [tomorrow]! | До завтра!
-P What are you going to do tomorrow? | Что вы собираетесь делать завтра? | I'm going to see a friend. | Собираюсь навестить подругу. | I was a friend. | Yes, yesterday.
+P What are you going to do tomorrow? | Что вы собираетесь делать завтра? | I'm going to see a friend. | Собираюсь навестить подругу. | I went to the shop. | I was at home.
 T Собираюсь что-то сделать: I am going to. I am going to cook, собираюсь готовить.
 G I am ___ to travel. | going | go | goes | Я собираюсь путешествовать.
 G She ___ going to call you. | is | are | do | Она собирается вам позвонить.
@@ -148,8 +154,9 @@ S Чемодан у двери | home | michael luggage anna
 > N | Next day Anna goes to Michael's house. | На следующий день Анна идёт к Майклу.
 > N | She sees a suitcase near the door. | Она видит чемодан у двери.
 > A | Michael, are you going away? | Майкл, вы уезжаете?
-Q What does Tom ask? | О чём просит Том? | Will you marry me | What time is it | How much is it
-Q What does Anna see? | Что видит Анна? | A suitcase | A dog | A ring
+Q When is the wedding? | Когда свадьба? | In June | In July | Tomorrow
+Q What does Anna think? | Что думает Анна? | Michael is going away | Tom is going home | Michael is at the wedding
+V - | Mary wants more letters from Tom. | Мэри хочет ещё писем от Тома.
 C Майкл краснеет и закрывает чемодан. «Потом объясню», говорит он.
 
 # Сравниваем | balance-scale
@@ -158,7 +165,7 @@ W small | маленький | mouse | It is a [small] town. | Это мален
 W fast | быстрый, быстро | racing-car | You speak too [fast]. | Вы говорите слишком быстро.
 W strong | сильный | flexed-biceps | I like [strong] tea. | Я люблю крепкий чай.
 W better | лучше | thumbs-up | I feel [better] today. | Сегодня я чувствую себя лучше.
-P Are you feeling better? | Вам лучше? | Yes, much better. | Да, намного лучше. | Yes, I'm a mouse. | No, it's Sunday.
+P Are you feeling better? | Вам лучше? | Yes, much better. | Да, намного лучше. | Yes, I'm very cold. | It's better than tea.
 T Сравниваем, добавляем er: big, bigger. Small, smaller. Упрямое слово: good, better.
 G Dublin is ___ than our town. | bigger | big | more big | Дублин больше нашего города.
 G My English is ___ now. | better | gooder | good than | Мой английский теперь лучше.
@@ -170,8 +177,9 @@ S Тишина | rain | anna dog-face cloud-with-rain
 > N | Anna's house is quiet. Her tea is cold. | В доме Анны тихо. Её чай остыл.
 > A | It was better without him. No. It was not. | Без него было лучше. Нет. Не было.
 > N | Lucky sits near her door. He looks sad too. | Лаки сидит у её двери. Он тоже грустный.
-Q What did Michael buy? | Что купил Майкл? | Plane tickets | A new car | A big house
-Q How does Anna feel? | Что чувствует Анна? | She is sad | She is fast | She is hungry
+Q What does Rose not know? | Чего не знает Роза? | Why Michael bought tickets | Where Michael lives | When the wedding is
+Q How does Anna feel without Michael? | Как Анне без Майкла? | Worse than before | Better than before | She doesn't think about him
+V + | Lucky looks sad too. | Лаки тоже выглядит грустным.
 C Завтра свадьба. Придёт ли Майкл?
 
 # Свадьба | wedding
@@ -180,7 +188,7 @@ W ring | кольцо | ring | It is a gold [ring]. | Это золотое ко
 W kiss | поцелуй, целовать | kiss-mark | Give me a [kiss]. | Поцелуй меня.
 W wife | жена | woman-with-veil | This is my [wife]. | Это моя жена.
 W husband | муж | man-in-tuxedo | Her [husband] is kind. | Её муж добрый.
-P Congratulations! | Поздравляю! | Thank you so much! | Большое спасибо! | I'm hungry. | It's raining.
+P Congratulations! | Поздравляю! | Thank you so much! | Большое спасибо! | I'm so sorry. | Good morning!
 T Будущее через will: I will come, я приду. Коротко: I'll come. Не приду: I won't come.
 G I ___ call you tomorrow. | will | am | did | Я позвоню вам завтра.
 G They will ___ happy. | be | are | is | Они будут счастливы.
@@ -192,8 +200,9 @@ S Пустой стул | sunset | wedding mary tom ring
 > N | But there is an empty chair near Anna. | Но возле Анны пустой стул.
 > N | Then the door opens. It is Lucky! And Michael. | Тут открывается дверь. Это Лаки! И Майкл.
 > M | Sorry, I am late. This is for you, Anna. | Простите, я опоздал. Это вам, Анна.
-Q Who is Mary's husband? | Кто муж Мэри? | Tom | Michael | Lucky
-Q Who is late? | Кто опоздал? | Michael | Anna | Rose
+Q Why is there an empty chair near Anna? | Почему возле Анны пустой стул? | Michael is late | Rose went home | Tom is ill
+Q How does Rose feel at the wedding? | Что Роза чувствует на свадьбе? | She is happy | She is angry | She is afraid
+V + | Michael gives Anna a letter. | Майкл даёт Анне письмо.
 C В руке у Майкла конверт. На нём написано: Dear Anna.
 
 # Дорогая Анна | love-letter
@@ -202,7 +211,7 @@ W together | вместе | heart-hands | Let's go [together]. | Пойдёмт�
 W promise | обещать, обещание | folded-hands | I [promise] to call you. | Обещаю позвонить вам.
 W story | история, рассказ | books | I like this [story]. | Мне нравится эта история.
 W smile | улыбка, улыбаться | grinning-face | You have a nice [smile]. | У вас красивая улыбка.
-P Let's go together. | Давайте пойдём вместе. | That's a great idea! | Отличная идея! | That's a small horse. | He was a ticket.
+P Let's go together. | Давайте пойдём вместе. | That's a great idea! | Отличная идея! | Yes, I went there. | No, it isn't.
 T Предлагаем сделать вместе: Let's. Let's dance, давайте потанцуем. Let's go, пойдёмте.
 G ___ drink some tea. | Let's | Lets to | We let | Давайте выпьем чаю.
 G She ___ smiles. | always | all | every | Она всегда улыбается.
@@ -214,6 +223,7 @@ S Письмо для Анны | sunset | anna michael love-letter dog-face
 > M | I have two tickets to Italy. One is for you. | У меня два билета в Италию. Один для тебя.
 > A | Two tickets? And who will stay with Lucky? | Два билета? А кто останется с Лаки?
 > R | I will! Go, go! And send me a letter! | Я! Поезжайте, поезжайте! И пришлите мне письмо!
-Q How many tickets does Michael have? | Сколько билетов у Майкла? | Two | Ten | Fifty
-Q Who will stay with Lucky? | Кто останется с Лаки? | Rose | Tom | The doctor
+Q Why doesn't Michael want to wait? | Почему Майкл не хочет ждать? | Tom waited too long | The plane is late | He is very tired
+Q Where does Michael want to go? | Куда хочет поехать Майкл? | To Italy | To Canada | To Dublin
+V - | Lucky goes to Italy too. | Лаки тоже едет в Италию.
 C Вы прочитали целый сериал по-английски. От начала до конца!

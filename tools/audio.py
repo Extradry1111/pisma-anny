@@ -42,6 +42,7 @@ for i,d in enumerate(json.load(open(H+'/content/days.json'))):
   add(d['x'][0],'N',.8); add(d['x'][2],'N',.8)
   for s in d['s']: j[s[0]+'|'+s[1]]=(s[0],.85)
   for q in d['q']: add(q[0],'N'); add(q[2],'N')
+  add(d['v'][1],'N')
   o={k:clip(k.split('|')[-1],*v) for k,v in j.items()}
   open(f'{H}/public/a/{i+1}.json','w').write('{\n'+',\n'.join(json.dumps(k,ensure_ascii=False)+':"'+v+'"' for k,v in o.items())+'\n}\n')
   print(i+1,len(o),flush=True)

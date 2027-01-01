@@ -4,7 +4,7 @@ W name | имя | identification-card | What is your [name]? | Как вас з�
 W friend | друг, подруга | people-hugging | She is my [friend]. | Она моя подруга.
 W house | дом | house-with-garden | This is my [house]. | Это мой дом.
 W sea | море | water-wave | I love the [sea]. | Я люблю море.
-P Nice to meet you. | Приятно познакомиться. | Nice to meet you too. | И мне приятно. | I am a house. | It is ten o'clock.
+P Nice to meet you. | Приятно познакомиться. | Nice to meet you too. | И мне приятно. | I'm fine, thank you. | Goodbye!
 T По-русски мы говорим «я Анна». По-английски нужно «я есть Анна»: I am, he is, she is.
 G I ___ Anna. | am | is | are | Я Анна.
 G She ___ my friend. | is | am | are | Она моя подруга.
@@ -16,8 +16,9 @@ S Новый дом у моря | sea | anna luggage house-with-garden
 > N | The house is old, but it is nice. | Дом старый, но милый.
 > A | Hello, house! Hello, sea! | Здравствуй, дом! Здравствуй, море!
 > N | A man looks at Anna. Who is he? | На Анну смотрит мужчина. Кто он?
-Q Where is Anna? | Где Анна? | In Ireland | In a bank | In a car
-Q What does Anna have? | Что есть у Анны? | A new house | A dog | A letter
+Q What is Anna's house like? | Какой у Анны дом? | Old but nice | Big and cold | Small and sad
+Q Who looks at Anna? | Кто смотрит на Анну? | A man | Her friend | A dog
+V - | Anna knows the man. | Анна знает этого мужчину.
 C Кто этот мужчина у забора и почему он так смотрит на дом?
 
 # Семья | nesting-dolls
@@ -26,7 +27,7 @@ W sister | сестра | woman-blonde-hair | My [sister] is Kate. | Моя се
 W brother | брат | man-curly-hair | He is my [brother]. | Он мой брат.
 W son | сын | boy | Her [son] is ten. | Её сыну десять.
 W daughter | дочь | girl | My [daughter] is at home. | Моя дочь дома.
-P How are you? | Как дела? | I'm fine, thank you. | Хорошо, спасибо. | I'm a sister. | It's on the table.
+P How are you? | Как дела? | I'm fine, thank you. | Хорошо, спасибо. | Nice to meet you. | My name is Anna.
 T Он, его: he, his. Она, её: she, her. Помогает буква h: his это «его», her это «её».
 G Anna is here. ___ is nice. | She | He | It | Анна здесь. Она милая.
 G This is Michael and ___ dog. | his | her | she | Это Майкл и его собака.
@@ -38,8 +39,9 @@ S Сосед | sea | anna michael dog-face
 > A | Do you have a family? | У вас есть семья?
 > M | I have a sister. And I have a brother. | У меня есть сестра. И есть брат.
 > N | Michael is sad. He looks at the sea. | Майкл грустный. Он смотрит на море.
-Q Who is Lucky? | Кто такой Лаки? | A dog | A brother | A son
-Q Is Michael happy? | Майкл счастлив? | No, he is sad | Yes, he is happy | He is at the bank
+Q Who is in Michael's family? | Кто есть в семье Майкла? | A sister and a brother | A son and a daughter | Only a dog
+Q When is Michael sad? | Когда Майкл грустит? | When he talks about his family | When he sees Anna | When he looks at Lucky
+V + | Michael lives near Anna. | Майкл живёт рядом с Анной.
 C Почему Майкл загрустил, когда вспомнил брата?
 
 # Дом | house
@@ -48,7 +50,7 @@ W door | дверь | door | Open the [door], please. | Откройте две�
 W window | окно | window | The [window] is open. | Окно открыто.
 W key | ключ | key | Where is my [key]? | Где мой ключ?
 W chair | стул | chair | The cat is on the [chair]. | Кошка на стуле.
-P Come in, please. | Входите, пожалуйста. | Thank you. What a nice house! | Спасибо. Какой милый дом! | It's ten o'clock. | I am a door.
+P Come in, please. | Входите, пожалуйста. | Thank you. What a nice house! | Спасибо. Какой милый дом! | I'm fine, and you? | No, I don't have a key.
 T Маленькие слова места: on это «на», in это «в», under это «под».
 G The key is ___ the table. | on | am | is | Ключ на столе.
 G Anna is ___ the kitchen. | in | on | am | Анна в кухне.
@@ -60,8 +62,9 @@ S Под стулом | home | anna chair key
 > N | The key is under the chair. | Ключ под стулом.
 > N | Anna looks at the floor. She sees a small box. | Анна смотрит на пол. Она видит маленькую коробочку.
 > A | What is this? A letter! | Что это? Письмо!
-Q Where is the key? | Где ключ? | Under the chair | On the window | In the sea
-Q What does Anna see? | Что видит Анна? | A small box | A big car | A cat
+Q Where does Anna see the box? | Где Анна видит коробочку? | On the floor | On the table | On the chair
+Q What is in the box? | Что в коробочке? | A letter | A key | A clock
+V - | The key is on the chair. | Ключ на стуле.
 C Чьё это письмо и сколько лет оно пролежало под полом?
 
 # Письмо | envelope
@@ -70,7 +73,7 @@ W read | читать | open-book | I [read] every day. | Я читаю кажд
 W write | писать | writing-hand | I [write] with a pen. | Я пишу ручкой.
 W love | любовь, любить | red-heart | I [love] my family. | Я люблю свою семью.
 W wait | ждать | hourglass-not-done | Please [wait] here. | Пожалуйста, подождите здесь.
-P I don't understand. | Я не понимаю. | OK, I can say it again. | Хорошо, я могу повторить. | I love red. | You are a letter.
+P I don't understand. | Я не понимаю. | OK, I can say it again. | Хорошо, я могу повторить. | Yes, I read every day. | Please wait for me.
 T Чтобы сказать «не», добавьте don't: I know, я знаю. I don't know, я не знаю.
 G I ___ understand. | don't | am | is | Я не понимаю.
 G I don't ___ Tom. | know | knows | am know | Я не знаю Тома.
@@ -82,8 +85,9 @@ S Дорогая Мэри | night | envelope red-heart candle
 > T | We can go away together. Your Tom. | Мы можем уехать вместе. Твой Том.
 > A | Oh! It is a love letter! | Ох! Это любовное письмо!
 > A | But who is Mary? And who is Tom? | Но кто такая Мэри? И кто такой Том?
-Q Who loves Mary? | Кто любит Мэри? | Tom | Michael | Lucky
-Q Where can Mary wait? | Где Мэри может ждать? | At the sea | In the kitchen | At the bank
+Q When does Tom want to meet Mary? | Когда Том хочет встретиться с Мэри? | On Sunday | On Monday | Every day
+Q What does Tom want? | Чего хочет Том? | To go away with Mary | To read a letter | To buy a house
+V - | Anna knows Tom and Mary. | Анна знает Тома и Мэри.
 C Прочитала ли Мэри это письмо? Анна решает спросить соседа.
 
 # Чай с соседом | teapot
@@ -92,7 +96,7 @@ W bread | хлеб | bread | We need [bread]. | Нам нужен хлеб.
 W milk | молоко | glass-of-milk | The [milk] is cold. | Молоко холодное.
 W cheese | сыр | cheese-wedge | I like [cheese]. | Я люблю сыр.
 W egg | яйцо | egg | One [egg], please. | Одно яйцо, пожалуйста.
-P Would you like some tea? | Хотите чаю? | Yes, please. | Да, пожалуйста. | Yes, I am tea. | It is Monday.
+P Would you like some tea? | Хотите чаю? | Yes, please. | Да, пожалуйста. | Yes, I am. | No, I don't understand.
 T Предлагаем: Would you like. Отвечаем: Yes, please или No, thank you.
 G Would you ___ some cheese? | like | likes | am | Хотите сыра?
 G I like tea. She ___ milk. | likes | like | liking | Я люблю чай. Она любит молоко.
@@ -104,8 +108,9 @@ S Чашка чая | home | anna teapot michael
 > N | Michael reads. His face is white. | Майкл читает. Его лицо белое.
 > A | Do you know Tom and Mary? | Вы знаете Тома и Мэри?
 > M | No. I don't know. Goodbye, Anna. | Нет. Не знаю. До свидания, Анна.
-Q What does Michael drink? | Что пьёт Майкл? | Tea with milk | Coffee | Water
-Q What does Michael say? | Что говорит Майкл? | I don't know | I love Mary | I am Tom
+Q What happens when Michael reads the letter? | Что происходит, когда Майкл читает письмо? | His face is white | He is very happy | He tells Anna about Tom
+Q Why does Michael go home? | Почему Майкл уходит домой? | He doesn't want to talk | He doesn't like tea | He has no milk
+V + | Michael drinks tea with milk. | Майкл пьёт чай с молоком.
 C Майкл явно что-то скрывает. Но что?
 
 # Утро и вечер | sunrise
@@ -114,7 +119,7 @@ W evening | вечер | cityscape-at-dusk | In the [evening] I read. | Вече
 W night | ночь | night-with-stars | Good [night]! | Спокойной ночи!
 W clock | часы | mantelpiece-clock | The [clock] is old. | Часы старые.
 W sleep | спать | sleeping-face | I [sleep] eight hours. | Я сплю восемь часов.
-P What time is it? | Который час? | It's ten o'clock. | Десять часов. | It's my sister. | I'm fine.
+P What time is it? | Который час? | It's ten o'clock. | Десять часов. | It's on the table. | In the evening, please.
 T Утром, днём и вечером: in the morning, in the afternoon, in the evening. А ночью: at night.
 G I drink tea ___ the morning. | in | on | at | Я пью чай утром.
 G I sleep ___ night. | at | in | on | Я сплю ночью.
@@ -126,8 +131,9 @@ S Пятьдесят лет | home | anna mantelpiece-clock envelope
 > A | Mary is an old woman now. | Мэри теперь пожилая женщина.
 > N | At night Anna can't sleep. | Ночью Анна не может спать.
 > A | I want to find Mary. | Я хочу найти Мэри.
-Q How old is the letter? | Сколько лет письму? | Fifty years | Five days | Ten years
-Q What does Anna want? | Чего хочет Анна? | To find Mary | To sleep | To buy a clock
+Q How does Anna know the letter is old? | Как Анна понимает, что письмо старое? | There is a date on it | Michael tells her | She asks Mary
+Q Why can't Anna sleep? | Почему Анна не может спать? | She thinks about Mary | She is cold | She drinks coffee
+V - | The letter is fifteen years old. | Письму пятнадцать лет.
 C С чего начать поиски? Конечно, с магазина: там знают всех.
 
 # В магазине | shopping-cart
@@ -136,7 +142,7 @@ W money | деньги | money-bag | I have no [money]. | У меня нет д�
 W buy | покупать | shopping-cart | I want to [buy] bread. | Я хочу купить хлеб.
 W bag | сумка | handbag | My [bag] is heavy. | Моя сумка тяжёлая.
 W apple | яблоко | red-apple | This [apple] is sweet. | Это яблоко сладкое.
-P How much is it? | Сколько это стоит? | It's five euros. | Пять евро. | It's morning. | It's my brother.
+P How much is it? | Сколько это стоит? | It's five euros. | Пять евро. | I want two apples. | It's ten o'clock.
 T Один предмет: this apple, это яблоко. Несколько: these apples, эти яблоки. В конце появляется s.
 G I want two ___. | apples | apple | an apple | Я хочу два яблока.
 G How much ___ this bag? | is | are | am | Сколько стоит эта сумка?
@@ -148,8 +154,9 @@ S Роза | street | anna red-apple rose
 > A | I have a question. Do you know Mary and Tom? | У меня вопрос. Вы знаете Мэри и Тома?
 > N | The woman is angry. Her name is Rose. | Женщина злится. Её зовут Роза.
 > R | No! The shop is closed. Goodbye! | Нет! Магазин закрыт. До свидания!
-Q What does Anna buy? | Что покупает Анна? | Apples | Milk | A clock
-Q Who is angry? | Кто злится? | Rose | Anna | Lucky
+Q How much are the apples? | Сколько стоят яблоки? | Three euros | Five euros | Two euros
+Q When does Rose get angry? | Когда Роза начинает злиться? | When she hears Mary's name | When she sees the money | When Anna takes the apples
+V - | Rose wants to help Anna. | Роза хочет помочь Анне.
 C На часах полдень, а магазин закрыт. Чего испугалась Роза?
 
 # Цвета | artist-palette
@@ -158,7 +165,7 @@ W blue | синий | blue-circle | The sea is [blue]. | Море синее.
 W green | зелёный | green-circle | The door is [green]. | Дверь зелёная.
 W white | белый | white-circle | My cat is [white]. | Моя кошка белая.
 W black | чёрный | black-circle | She has a [black] bag. | У неё чёрная сумка.
-P I like your dress. | Мне нравится ваше платье. | Oh, thank you! | Ой, спасибо! | It's raining. | It is under the chair.
+P I like your dress. | Мне нравится ваше платье. | Oh, thank you! | Ой, спасибо! | It's five euros. | No, I don't.
 T Цвет стоит перед предметом: a red apple, красное яблоко. Окончания не меняются никогда.
 G I have a ___. | white cat | cat white | whites cat | У меня белая кошка.
 G The apples ___ green. | are | is | am | Яблоки зелёные.
@@ -170,8 +177,9 @@ S Женщина в чёрном | night | window woman-black umbrella
 > N | She has a black coat and a red umbrella. | У неё чёрное пальто и красный зонт.
 > A | Hello? Who are you? | Эй? Кто вы?
 > N | The woman runs away. | Женщина убегает.
-Q What colour is the umbrella? | Какого цвета зонт? | Red | Green | White
-Q Where is the woman? | Где женщина? | Near the house | In the shop | In the kitchen
+Q What does the woman have? | Что у женщины? | A black coat and a red umbrella | A red coat and a black umbrella | A black bag and a white coat
+Q What does the woman do when Anna speaks? | Что делает женщина, когда Анна говорит? | She runs away | She says hello | She opens the door
+V + | Anna sees the woman from the window. | Анна видит женщину из окна.
 C Красный зонт. Анна уже видела его. Но где?
 
 # Погода | sun-behind-rain-cloud
@@ -180,7 +188,7 @@ W sun | солнце | sun | The [sun] is hot. | Солнце горячее.
 W cold | холодный, холодно | cold-face | It is [cold] today. | Сегодня холодно.
 W wind | ветер | wind-face | The [wind] is strong. | Ветер сильный.
 W umbrella | зонт | umbrella | Take your [umbrella]. | Возьмите зонт.
-P It's cold today. | Сегодня холодно. | Yes, take your coat. | Да, возьмите пальто. | Yes, I am Monday. | No, it's an egg.
+P It's cold today. | Сегодня холодно. | Yes, take your coat. | Да, возьмите пальто. | Yes, it's very hot. | It's my umbrella.
 T Про погоду говорим с it: It is cold, холодно. It is hot, жарко.
 G ___ is cold today. | It | He | They | Сегодня холодно.
 G ___ you like rain? | Do | Is | Are | Вы любите дождь?
@@ -192,8 +200,9 @@ S Признание | rain | anna umbrella michael
 > M | I am sorry. I know Tom. | Простите меня. Я знаю Тома.
 > A | You know him? Who is he? | Вы знаете его? Кто он?
 > M | Tom is my brother. | Том мой брат.
-Q What does Michael give Anna? | Что Майкл даёт Анне? | An umbrella | A letter | An apple
-Q Who is Tom? | Кто такой Том? | Michael's brother | Anna's son | A dog
+Q Why does Michael give Anna his umbrella? | Почему Майкл даёт Анне зонт? | It is raining | It is too old | She asks for it
+Q What does Michael tell Anna? | Что Майкл рассказывает Анне? | Tom is his brother | Tom is his friend | Tom lives here
+V + | Anna says that Michael is kind. | Анна говорит, что Майкл добрый.
 C Братья не разговаривали тридцать лет. Из-за чего?
 
 # Дорога в городе | bus
@@ -202,7 +211,7 @@ W bank | банк | bank | The [bank] is near the shop. | Банк рядом с
 W bus | автобус | bus | This [bus] goes to Dublin. | Этот автобус едет в Дублин.
 W left | налево, левый | left-arrow | Turn [left], please. | Поверните налево, пожалуйста.
 W right | направо, правый | right-arrow | The bank is on the [right]. | Банк справа.
-P Excuse me, where is the bank? | Извините, где банк? | Turn left, please. | Поверните налево. | It is cold. | She is my sister.
+P Excuse me, where is the bank? | Извините, где банк? | Turn left, please. | Поверните налево. | Yes, I have money. | The bus is late.
 T Спрашиваем «где»: Where is the bank? Сначала where, потом is, потом место.
 G Where ___ the church? | is | are | do | Где церковь?
 G Where ___ my keys? | are | is | am | Где мои ключи?
@@ -214,6 +223,7 @@ S Старая книга | street | church anna open-book
 > N | There is a big book with names. | Там большая книга с именами.
 > A | Look! Mary Kelly! | Смотрите! Мэри Келли!
 > M | Yes. This is our Mary. | Да. Это наша Мэри.
-Q Where is the church? | Где церковь? | Near the bank | At the sea | In Dublin
-Q What is Mary's family name? | Какая у Мэри фамилия? | Kelly | Lucky | Rose
+Q Where do they find Mary's name? | Где они находят имя Мэри? | In a book in the church | In Tom's letter | In the bank
+Q Who goes to the church? | Кто идёт в церковь? | Anna and Michael | Only Anna | Anna and Mary
+V - | The church is far from the bank. | Церковь далеко от банка.
 C Фамилия есть. Осталось узнать, жива ли Мэри и где она.
